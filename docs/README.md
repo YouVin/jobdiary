@@ -6,17 +6,11 @@
 설치 명령은 루트의 `npm ci`를 사용한다. `supabase/`와 이 문서 폴더는 저장소 루트에 유지한다.
 
 - [이전 기록·실행·배포 경로](MONOREPO_MIGRATION.md)
-- [전환 정리와 외부 링크 체크리스트](MONOREPO_HANDOFF.md)
 - [모노레포 전환 사례·포트폴리오 근거](MONOREPO_CASE_STUDY.md)
 - [4단계 마감일 브라우저 검증·직접 확인 체크리스트](DEADLINE_VALIDATION.md)
 - [5단계 공통 계약·지원 이력 비교 캐시 동기화](APPLICATION_HISTORY_SYNC.md)
 - [6단계 잡코리아·사람인 자동 표시·성능·직접 확인](APPLICATION_HISTORY_BADGES.md)
 - [익스텐션 흑백 일기장 팝업·사용자 선택·날짜·화면 검증](EXTENSION_POPUP_DESIGN.md)
-- [GitHub 소개·스크린샷 출처·재제작 기록](GITHUB_SHOWCASE.md)
-- [실행 코드·설정·GitHub 주소 연결 점검](MONOREPO_LINK_AUDIT.md)
-- [익스텐션 통합 검증·실계정 체크·1.1.0 출시 준비](EXTENSION_RELEASE_CHECK.md)
-- [2026-11-06 운영 배포·공개 정책 게시 기록](PRODUCTION_RELEASE_2026-11-06.md)
-- [단계별 진행 계획](IMPLEMENTATION_ROADMAP.md)
 - [익스텐션 문서](../apps/extension/docs/PLANNING.md)
 
 # 개발 문서 인덱스
@@ -34,11 +28,9 @@
 |---|---|---|
 | 기능·기술 결정 기록 (#224): 문제·숫자·선택지·결정·결과·회고 | [decisions/](decisions/README.md), [템플릿](decisions/TEMPLATE.md) | 결정마다 `docs/decisions/NNN-이름.md` |
 | 회사 정보 (공고 분석 AI: 인재상 → 강점) 설계·실측·서버 (#226·#228) | [POSTING_ANALYSIS](POSTING_ANALYSIS.md) | `supabase/functions/company-info/`, `supabase/functions/_shared/`, `apps/web/scripts/eval-posting-analysis.mjs` |
-| 디자인·문서 AI 스킬 사용 기준 (#165) | [AI_SKILLS](AI_SKILLS.md) | 사용자 환경 `~/.claude` 플러그인·스킬, 저장소에는 포함하지 않음 |
 | UI 스타일·SVG 규칙 (#81), 그레이지·검정 강조 개편 (#193), 새 디자인 시스템 (#199·#200) | [DESIGN_SYSTEM](DESIGN_SYSTEM.md) | `apps/web/tailwind.config.ts`, `apps/web/src/components/common/`, `apps/web/public/icons/` |
 | 디자인 개편 트러블슈팅 수치 기록 (#199) | [REDESIGN_TROUBLESHOOTING](REDESIGN_TROUBLESHOOTING.md) | `apps/web/tailwind.config.ts`, `apps/web/scripts/check-ui-style.mjs` |
 | 회사 정보(AI)·공고 읽기·중복 판별 트러블슈팅 수치 기록 (#220·#226~#242) | [COMPANY_INFO_TROUBLESHOOTING](COMPANY_INFO_TROUBLESHOOTING.md) | `supabase/functions/_shared/`, `apps/extension/src/lib/postingReader.ts`, `apps/web/src/lib/postingPage.ts` |
-| 미사용 후보 조사 (#81) | [UNUSED_AUDIT](UNUSED_AUDIT.md) | 소스·자산·직접 의존성 참조 근거 |
 | 개발 순서·현황 | [ROADMAP](ROADMAP.md), [CONVENTION](CONVENTION.md) | `package.json`, `.github/workflows/ci.yml` |
 | 화면·구조 | [TECH_DESIGN](TECH_DESIGN.md) | `apps/web/src/app/(protected)/`, `apps/web/src/components/dashboard/`, `apps/web/src/components/board/` |
 | Server/Client 렌더링 (#83) | [RENDERING](RENDERING.md) | `apps/web/src/app/(protected)/layout.tsx`, `apps/web/src/components/auth/AuthGuard.tsx` |
@@ -51,12 +43,11 @@
 | 가져오기·중복 판별 | [INTEGRATION](INTEGRATION.md) | `apps/web/src/hooks/useExtensionImport.ts`, `apps/web/src/utils/extensionImportPlan.ts`, `apps/web/src/utils/duplicateDetection.ts` |
 | 저장·DB | [SUPABASE](SUPABASE.md) | `apps/web/src/lib/applicationsApi.ts`, `apps/web/src/store/applicationStore.ts`, `supabase/` |
 | 로그인·계정 | [AUTH](AUTH.md) | `apps/web/src/lib/auth.ts`, `apps/web/src/components/auth/`, `apps/web/src/components/account/` |
-| Google 콜백·재시도 점검 (#101) | [AUTH_CHECK](AUTH_CHECK.md) | `apps/web/scripts/verify-auth-browser.mjs`, `apps/web/tests/googleSignIn.test.mjs` |
-| 인증 스크린리더·오류 포커스 (#109) | [AUTH_CHECK](AUTH_CHECK.md) | `apps/web/scripts/verify-auth-accessibility.mjs`, `ConsentGate.tsx` |
+| Google 콜백·재시도 점검 (#101) | [AUTH](AUTH.md) | `apps/web/scripts/verify-auth-browser.mjs`, `apps/web/tests/googleSignIn.test.mjs` |
+| 인증 스크린리더·오류 포커스 (#109) | [AUTH](AUTH.md) | `apps/web/scripts/verify-auth-accessibility.mjs`, `ConsentGate.tsx` |
 | 사용량 지표(가입·활성·재방문·유입 경로) 정의와 보는 법 (#256) | [METRICS](METRICS.md) | `supabase/checks/usage_metrics.sql`, `apps/web/src/lib/activityApi.ts`, `apps/web/src/components/analytics/` |
 | 코드 정리 기록(폴더 역할·구역 주석·폼 나누기·JS 크기) 전후 수치 (#262~#265) | [REFACTOR_LOG](REFACTOR_LOG.md) | `apps/web/scripts/check-layers.mjs`, `apps/web/src/hooks/` |
 | 보안 점검·릴리즈 보류 | [SECURITY](SECURITY.md) | `package.json`, `.github/workflows/ci.yml` |
-| 릴리즈 검증·마이그레이션 이력 (#96·#97) | [RELEASE_CHECK](RELEASE_CHECK.md) | `apps/web/scripts/verify-release-browser.mjs`, `apps/web/src/app/(legal)/` |
 | 익스텐션 계약 | [EXTENSION](EXTENSION.md), [INTEGRATION](INTEGRATION.md) | `apps/web/src/lib/extensionImport.ts` (익스텐션 구현은 `apps/extension/`) |
 | 제품 방향 | [PLANNING](PLANNING.md) | 기획·목표 자료이며 구현 완료 증거로 사용하지 않는다 |
 

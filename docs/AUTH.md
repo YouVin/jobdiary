@@ -20,15 +20,15 @@
 - 이메일 요청 중에는 입력칸과 Google 버튼을 막고(제출 버튼은 `aria-disabled`라 포커스가 남는다, #202), Google 이동 중에도 이메일 제출을 막는다. ref로 연타를 차단한다. 실패·정상 뒤로가기는 다시 시도할 수 있다. BFCache 복원은 pageshow.persisted에서 Google 잠금만 해제하며 이전 요청의 늦은 오류는 무시한다.
 - Google SDK는 location.assign 후에도 Promise가 성공 resolve할 수 있으므로 성공 직후 잠금을 풀지 않는다. 반환 오류와 throw 예외는 모두 안내하고 잠금을 해제한다.
 - OAuth redirectTo는 같은 origin의 `/login`과 허용된 `?import=1`만 사용한다. 콜백 오류·토큰·이메일·이전 일회성 알림을 다음 요청에 복사하지 않는다. 로그인 성공 후 보드 이동도 이 허용 목록을 따른다. error/error_description/error_code만 온 경우를 모두 안내하고 URL에서 제거한다.
-- 검증 범위, 재현 및 재실행: [AUTH_CHECK](AUTH_CHECK.md). 실제 Google 진입/뒤로가기는 확인했고 개인 계정 승인·실제 이메일 identity 연결 완료는 확인하지 않았다.
+- 검증 재실행: `apps/web/scripts/verify-auth-browser.mjs`, `verify-auth-accessibility.mjs`. 실제 Google 진입/뒤로가기는 확인했고 개인 계정 승인·실제 이메일 identity 연결 완료는 확인하지 않았다.
 
 ## 1. 현재 상태 (되는 것)
 
 - **인증 방식**: 이메일+비밀번호. Supabase Auth 기본 기능만 사용. Confirm email이 켜져 있어 회원가입 직후엔 세션이 없다(메일 인증 전까지 로그인 불가).
-- **상태 관리**: [`src/store/authStore.ts`](../src/store/authStore.ts)의 `authStore`가 `status: 'loading' | 'authenticated' | 'unauthenticated' | 'recovering'`과 `session`을 보관한다. `setSession(session)`은 일반 세션 상태를 확정하고, 복구 상태에서는 `setRecovering()`과 `completeRecovery()`가 상태 전환을 담당한다.
-- **세션 부트스트랩/구독**: [`AuthProvider`](../src/components/auth/AuthProvider.tsx)가 루트 레이아웃에서 한 번만 마운트된다. 마운트 시 `getSession()`으로 새로고침 후 세션을 복원하고, `onAuthStateChange`로 이후 로그인/로그아웃 등 변화를 실시간 반영한다.
-- **라우트 가드**: [`AuthGuard`](../src/components/auth/AuthGuard.tsx)는 [`(protected)` 레이아웃](../src/app/(protected)/layout.tsx)에서 `/`와 `/account`를 함께 감싼다. `status==='unauthenticated'`면 현재 쿼리를 보존해 `/login`으로, `status==='recovering'`이면 `/update-password`로 이동한다. `status==='authenticated'`면 자식을 렌더링하고, `loading`이면 로딩 화면만 보여준다. `/login`은 가드를 거치지 않으며 로그인 상태에서 홈으로 돌려보내는 처리는 `LoginForm` 내부의 `useEffect`가 담당한다. 이 가드는 브라우저 UI 제어이며 서버 측 접근 제어가 아니다. 렌더링 경계는 [RENDERING](RENDERING.md)을 참고한다.
-- **로그인/회원가입 폼**: [`LoginForm`](../src/components/auth/LoginForm.tsx) 하나를 `/login`(`mode="signin"`)과 `/signup`(`mode="signup"`)이 함께 쓴다(#202, 예전에는 한 화면의 탭 토글). 둘 사이는 폼 아래 "가입하기 / 로그인하기" 링크로 오가며 `?import=1`만 유지한다. 화면이 바뀌면 입력·오류 상태도 새로 시작한다. 공통 틀은 `AuthShell`, 문구는 해요체다.
+- **상태 관리**: [`src/store/authStore.ts`](../apps/web/src/store/authStore.ts)의 `authStore`가 `status: 'loading' | 'authenticated' | 'unauthenticated' | 'recovering'`과 `session`을 보관한다. `setSession(session)`은 일반 세션 상태를 확정하고, 복구 상태에서는 `setRecovering()`과 `completeRecovery()`가 상태 전환을 담당한다.
+- **세션 부트스트랩/구독**: [`AuthProvider`](../apps/web/src/components/auth/AuthProvider.tsx)가 루트 레이아웃에서 한 번만 마운트된다. 마운트 시 `getSession()`으로 새로고침 후 세션을 복원하고, `onAuthStateChange`로 이후 로그인/로그아웃 등 변화를 실시간 반영한다.
+- **라우트 가드**: [`AuthGuard`](../apps/web/src/components/auth/AuthGuard.tsx)는 [`(protected)` 레이아웃](../apps/web/src/app/(protected)/layout.tsx)에서 `/`와 `/account`를 함께 감싼다. `status==='unauthenticated'`면 현재 쿼리를 보존해 `/login`으로, `status==='recovering'`이면 `/update-password`로 이동한다. `status==='authenticated'`면 자식을 렌더링하고, `loading`이면 로딩 화면만 보여준다. `/login`은 가드를 거치지 않으며 로그인 상태에서 홈으로 돌려보내는 처리는 `LoginForm` 내부의 `useEffect`가 담당한다. 이 가드는 브라우저 UI 제어이며 서버 측 접근 제어가 아니다. 렌더링 경계는 [RENDERING](RENDERING.md)을 참고한다.
+- **로그인/회원가입 폼**: [`LoginForm`](../apps/web/src/components/auth/LoginForm.tsx) 하나를 `/login`(`mode="signin"`)과 `/signup`(`mode="signup"`)이 함께 쓴다(#202, 예전에는 한 화면의 탭 토글). 둘 사이는 폼 아래 "가입하기 / 로그인하기" 링크로 오가며 `?import=1`만 유지한다. 화면이 바뀌면 입력·오류 상태도 새로 시작한다. 공통 틀은 `AuthShell`, 문구는 해요체다.
   - 이메일 형식과 비밀번호 최소 6자(`MIN_PASSWORD_LENGTH`)를 로컬에서 검증한다. 입력 후 400ms 멈추거나 입력한 필드를 벗어나면 오류를 안내하고, 올바르게 수정하면 즉시 제거한다. 빈 칸은 포커스 이탈만으로 오류를 표시하지 않으며 제출 시 필수값을 즉시 확인한다. 가입에서는 비밀번호 확인과 약관 확인도 검사한다.
   - 입력·검사·제출은 `hooks/useEmailAuthForm.ts`, 입력 칸은 `EmailAuthFields`, 구글 실패 복귀는 `hooks/useOAuthReturnError.ts`로 나눴다(#264, [REFACTOR_LOG](REFACTOR_LOG.md)).
   - Supabase 에러 메시지를 한글로 매핑하는 `getFriendlyErrorMessage`(`utils/authErrorMessage.ts`, 테스트 `tests/authErrorMessage.test.mjs`)는 인증 실패·중복·형식·이메일 미인증·요청 제한·네트워크 오류를 안내한다. 나머지는 공용 문구를 사용한다.
@@ -50,7 +50,7 @@
 ### 외부 설정과 클라이언트 초기화
 
 - **Supabase 프로젝트 설정 현황**: 이메일 provider 활성화, Confirm email 켜짐, Site URL = Vercel 배포 도메인.
-- **클라이언트 초기화**: [`src/lib/supabase.ts`](../src/lib/supabase.ts)는 지연 초기화(Proxy) 패턴을 쓴다 — 실제 속성에 접근하는 시점에만 클라이언트를 만들어서, 빌드/prerender 시점에 환경변수가 없어도 안전하다. `flowType`/`detectSessionInUrl` 같은 옵션은 명시적으로 설정하지 않아 supabase-js 기본값(브라우저에서 URL의 세션 정보를 자동 감지)에 의존하고 있다 — 비밀번호 재설정·OAuth를 붙일 때 이 기본값이 그대로 맞는지 재검토가 필요하다(§5).
+- **클라이언트 초기화**: [`src/lib/supabase.ts`](../apps/web/src/lib/supabase.ts)는 지연 초기화(Proxy) 패턴을 쓴다 — 실제 속성에 접근하는 시점에만 클라이언트를 만들어서, 빌드/prerender 시점에 환경변수가 없어도 안전하다. `flowType`/`detectSessionInUrl` 같은 옵션은 명시적으로 설정하지 않아 supabase-js 기본값(브라우저에서 URL의 세션 정보를 자동 감지)에 의존하고 있다 — 비밀번호 재설정·OAuth를 붙일 때 이 기본값이 그대로 맞는지 재검토가 필요하다(§5).
 
 ---
 

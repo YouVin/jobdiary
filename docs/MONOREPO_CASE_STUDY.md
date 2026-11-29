@@ -5,8 +5,7 @@
 통합 PR [#112](https://github.com/YouVin/jobdiary/pull/112),
 후속 검증 이슈 [#113](https://github.com/YouVin/jobdiary/issues/113).
 
-이 문서는 포트폴리오의 근거 자료다. 운영 절차는 [이전 기록](MONOREPO_MIGRATION.md),
-남은 외부 작업은 [전환 체크리스트](MONOREPO_HANDOFF.md)를 기준으로 한다.
+이 문서는 포트폴리오의 근거 자료다. 운영 절차는 [이전 기록](MONOREPO_MIGRATION.md)을 기준으로 한다.
 아래는 모노레포 전환 시점(PR #112)의 확인 기록이며 이후 배포 상태를 보장하지 않는다.
 후속 5단계에서는 실제로 공통 패키지와 지원 이력 동기화를 추가했다([구현 기록](APPLICATION_HISTORY_SYNC.md)).
 
@@ -164,7 +163,6 @@ main이 모노레포로 전환되면 소스의 동일 설정을 따라간다. �
 | Pages 안내·정책 | 기존 `youvin.github.io/jobdiary-extension/`와 `/privacy/` 유지 |
 | 환경·인프라 | 기존 환경 파일 보존, Supabase 파일 변경 없음 |
 
-실제 연결 지점과 추후 주의사항은 [주소·연동 점검](MONOREPO_LINK_AUDIT.md)을 따른다.
 기존 저장소는 Pages·정책·이슈 링크의 의존성이 있어 유지한다.
 
 ## 검증 근거와 확인 범위
