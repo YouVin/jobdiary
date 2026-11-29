@@ -29,8 +29,7 @@
 
 **목표**: 사람인부터 지원 내역 자동 수집
 
-아래는 초기 계획의 체크리스트다. 현재 구현은 `apps/extension`과
-[통합 진행 계획](IMPLEMENTATION_ROADMAP.md)에서 확인하며, 미체크가 미구현을 의미하지는 않는다.
+아래는 초기 계획의 체크리스트다. 현재 구현은 `apps/extension`에서 확인하며, 미체크가 미구현을 의미하지는 않는다.
 
 - [ ] `apps/extension`의 CRXJS 세팅 확인
 - [ ] manifest.json 작성

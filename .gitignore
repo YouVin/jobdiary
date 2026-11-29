@@ -20,8 +20,7 @@ coverage/
 !.env.example
 *.local
 *.pem
-.claude/*
-!.claude/skills/
+.claude/
 *.tsbuildinfo
 # 공고 분석 실측용 공고 원문·결과 (#226)
 apps/web/.eval/
@@ -39,3 +38,22 @@ logs/
 *.njsproj
 *.sln
 *.sw?
+
+# 개인 작업 문서(#337): AI 작업 설정·일회성 점검·출시 체크리스트·스토어 제출 문구. 로컬에만 둔다
+CLAUDE.md
+AGENTS.md
+docs/AI_SKILLS.md
+docs/MONOREPO_HANDOFF.md
+docs/MONOREPO_LINK_AUDIT.md
+docs/PRODUCTION_RELEASE_2026-11-06.md
+docs/RELEASE_CHECK.md
+docs/UNUSED_AUDIT.md
+docs/IMPLEMENTATION_ROADMAP.md
+docs/EXTENSION_RELEASE_CHECK.md
+docs/GITHUB_SHOWCASE.md
+docs/AUTH_CHECK.md
+apps/extension/docs/RELEASE_*.md
+apps/extension/docs/STORE_LISTING.md
+
+# 개인 문서 백업(브랜치 이동 시 복원용)
+.private-docs/

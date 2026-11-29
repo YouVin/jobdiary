@@ -16,6 +16,8 @@ interface EmailAuthFieldsProps {
 // 처리 중에는 칸만 잠근다(fieldset disabled). 제출 버튼은 밖에 있어 포커스가 버튼에 남는다.
 export function EmailAuthFields({ fields, disabled }: EmailAuthFieldsProps) {
   const { isSignUp } = fields;
+  // 칸 아래에는 안내를 하나만 둔다: 오류가 있으면 오류만, 없을 때 강도 막대(#335)
+  const showStrength = isSignUp && Boolean(fields.password) && !fields.passwordFeedback.error;
 
   return (
     <fieldset disabled={disabled} className="flex min-w-0 flex-col gap-4">
@@ -47,7 +49,7 @@ export function EmailAuthFields({ fields, disabled }: EmailAuthFieldsProps) {
           autoComplete={isSignUp ? 'new-password' : 'current-password'}
           aria-required="true"
           hint={isSignUp ? `${MIN_PASSWORD_LENGTH}자 이상 입력해 주세요.` : undefined}
-          aria-describedby={isSignUp && fields.password ? 'password-strength' : undefined}
+          aria-describedby={showStrength ? 'password-strength' : undefined}
           error={fields.passwordFeedback.error}
           labelAction={
             isSignUp ? undefined : (
@@ -57,7 +59,7 @@ export function EmailAuthFields({ fields, disabled }: EmailAuthFieldsProps) {
             )
           }
         />
-        {isSignUp && fields.password && <PasswordStrengthMeter id="password-strength" password={fields.password} />}
+        {showStrength && <PasswordStrengthMeter id="password-strength" password={fields.password} />}
       </div>
 
       {/* ── 가입만: 비밀번호 확인·약관 동의 ── */}

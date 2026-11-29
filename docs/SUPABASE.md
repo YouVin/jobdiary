@@ -18,7 +18,7 @@
 
 ### 컬럼 설계
 
-현재 [`src/types/application.ts`](../src/types/application.ts)의 `Application` 인터페이스를 기준으로, Postgres 관례(snake_case)에 맞춰 컬럼명을 정한다.
+현재 [`src/types/application.ts`](../apps/web/src/types/application.ts)의 `Application` 인터페이스를 기준으로, Postgres 관례(snake_case)에 맞춰 컬럼명을 정한다.
 
 | TS 필드 (camelCase) | DB 컬럼 (snake_case) | 타입 | 제약 | 비고 |
 | --- | --- | --- | --- | --- |
@@ -129,8 +129,8 @@ npx supabase@2.120.0 db query --linked --file supabase/checks/application_status
 
 ### 현재 구조 (#99 정리 반영)
 
-- [`src/store/applicationStore.ts`](../src/store/applicationStore.ts)의 조회·추가·수정·삭제·가져오기는 `lib/applicationsApi.ts`를 통해 Supabase에 저장한다.
-- [`src/lib/storage.ts`](../src/lib/storage.ts)는 `saveApplications([])`로 계정 변경·로그아웃 시 이전 localStorage 값을 비우는 용도로만 사용한다. 호출이 없던 `getApplications()`는 #99에서 제거했다. 지원 내역을 localStorage에서 읽거나 매 변경마다 전체 저장하지 않는다.
+- [`src/store/applicationStore.ts`](../apps/web/src/store/applicationStore.ts)의 조회·추가·수정·삭제·가져오기는 `lib/applicationsApi.ts`를 통해 Supabase에 저장한다.
+- [`src/lib/storage.ts`](../apps/web/src/lib/storage.ts)는 `saveApplications([])`로 계정 변경·로그아웃 시 이전 localStorage 값을 비우는 용도로만 사용한다. 호출이 없던 `getApplications()`는 #99에서 제거했다. 지원 내역을 localStorage에서 읽거나 매 변경마다 전체 저장하지 않는다.
 
 ### Supabase 전환 설계 이력
 
@@ -144,7 +144,7 @@ Supabase는 원격 DB라 모든 호출이 네트워크 I/O — 동기 함수가 
 | `removeApplication` | `delete ... where id = ?` |
 | `addApplicationsFromExtension` | 아래 별도 서술 |
 
-- `getImportDecision`([`src/utils/duplicateDetection.ts`](../src/utils/duplicateDetection.ts))은 **순수 함수**(기존 목록 배열 + 새 지원건 → 판정값)라 저장소가 로컬이든 원격이든 그대로 재사용한다. 이 함수를 처음부터 순수 함수로 설계해둔 이유가 여기서 그대로 살아난다.
+- `getImportDecision`([`src/utils/duplicateDetection.ts`](../apps/web/src/utils/duplicateDetection.ts))은 **순수 함수**(기존 목록 배열 + 새 지원건 → 판정값)라 저장소가 로컬이든 원격이든 그대로 재사용한다. 이 함수를 처음부터 순수 함수로 설계해둔 이유가 여기서 그대로 살아난다.
 - `addApplicationsFromExtension`은 판별을 위해 "이 유저의 기존 데이터"가 필요하다. 초기엔 단순하게 해당 `user_id`의 `applications` 전체를 한 번 select해서 기존 로직(`getImportDecision`)을 그대로 돌리고, `skip`이 아닌 건만 모아 bulk insert한다(`supabase-js`는 배열 insert를 지원). 데이터가 많아지면 전체를 불러오지 않고 위 인덱스를 활용해 관련 후보(같은 `platform`의 `external_id` 보유 행, 또는 같은 `company`+`position`)만 조회하는 최적화는 [추후 과제](#이후)로 남긴다.
 - **로딩/에러 상태**: 네트워크 호출이 실패할 수 있으므로 스토어에 `isLoading`/`error` 같은 상태가 추가로 필요해진다. 세부 UI(스피너, 에러 토스트 등)는 S-4 구현 시점에 별도로 정한다 — 이 문서에서는 "필요해진다"는 방향만 남긴다.
 - **camelCase ↔ snake_case 매핑**은 store 안이 아니라 Supabase 접근 계층(예: `lib/supabase.ts` 같은 새 헬퍼)에 두고, `applicationStore`와 컴포넌트는 지금처럼 camelCase `Application`만 다루게 한다 — `lib/storage.ts`가 하던 "저장소 접근 캡슐화" 역할을 Supabase 버전이 그대로 이어받는 구조다.

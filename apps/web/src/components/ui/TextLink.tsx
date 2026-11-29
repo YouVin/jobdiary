@@ -10,8 +10,13 @@ const TONE: Record<TextLinkTone, string> = {
   quiet: 'text-text-primary underline underline-offset-2 hover:text-text-brand',
 };
 
+// 글자 링크·글자 버튼의 누름 영역을 위아래 8px씩 넓힌다(#335). 글자 높이(15~23px)만으로는 휴대폰에서 누르기 어렵다.
+// 보이지 않는 ::after로 넓혀서 줄 간격과 배치는 그대로다. 문장 속 글자(inline)에도 쓸 수 있다.
+export const TAP_AREA_CLASS = 'relative after:absolute after:-inset-x-1 after:-inset-y-2';
+
 export function textLinkClassName(tone: TextLinkTone = 'brand', className?: string): string {
   return clsx(
+    TAP_AREA_CLASS,
     'cursor-pointer rounded-xs transition-colors duration-fast focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
     TONE[tone],
     className,

@@ -140,10 +140,11 @@ export function ChangePasswordSection() {
               placeholder={`${MIN_PASSWORD_LENGTH}자 이상`}
               autoComplete="new-password"
               aria-required="true"
-              aria-describedby={newPassword ? 'new-password-strength' : undefined}
+              aria-describedby={newPassword && !(isChecked && newPasswordError) ? 'new-password-strength' : undefined}
               error={isChecked ? newPasswordError : null}
             />
-            {newPassword && <PasswordStrengthMeter id="new-password-strength" password={newPassword} />}
+            {/* 칸 아래 안내는 하나만: 오류가 보이면 강도 막대를 숨긴다(#335) */}
+            {newPassword && !(isChecked && newPasswordError) && <PasswordStrengthMeter id="new-password-strength" password={newPassword} />}
           </div>
           <PasswordField
             ref={confirmInput}

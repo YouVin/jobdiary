@@ -10,7 +10,7 @@
 
 각 소개 이미지는 1280×800 PNG다. 실제 팝업/배지 UI를 예시 데이터로 촬영했고 사이트 영역은 안내용 구성이다. 개발 구현 기준이며 웹스토어 게시 자료로 업로드한 상태를 의미하지 않는다.
 
-[제작 도구와 재생성 방법](../../scripts/store-screenshots/README.md) · [GitHub 갱신 기록](../../../../docs/GITHUB_SHOWCASE.md)
+[제작 도구와 재생성 방법](../../scripts/store-screenshots/README.md)
 
 raw/capture-manifest.json은 UI 출처·데이터·촬영 상태를, render-manifest.json은 이미지 파일·규격을 기록한다. 실제 계정·지원정보는 포함하지 않는다.
 

@@ -40,6 +40,16 @@ test('그 달에 지원한 곳, 그 달에 서류 통과·합격으로 옮긴 �
   assert.equal(summarizeMonthlyRecap(recap, true), '이번 달 3곳에 지원했고, 1곳에 합격했어요.');
 });
 
+test('같은 날 같은 회사 소식이 여러 개여도 목록 id는 겹치지 않는다(#335)', () => {
+  const recap = getMonthlyRecap([
+    app({ id: 'a1', company: '가람', appliedAt: '2026-11-03', diary: [{ id: 'd1', content: '같은 글', createdAt: '2026-11-04T01:00:00.000Z' }, { id: 'd2', content: '같은 글', createdAt: '2026-11-04T02:00:00.000Z' }] }),
+    app({ id: 'a2', company: '가람', appliedAt: '2026-11-03', status: 'screening', interviewDate: '2026-11-04', statusHistory: [change(null, 'applied', '2026-11-03T01:00:00Z'), change('applied', 'screening', '2026-11-04T01:00:00Z')] }),
+    app({ id: 'a3', company: '가람', appliedAt: '2026-11-03', status: 'screening', statusHistory: [change(null, 'applied', '2026-11-03T01:00:00Z'), change('applied', 'screening', '2026-11-04T01:00:00Z')] }),
+  ], '2026-11');
+  const ids = recap.events.map((event) => event.id);
+  assert.equal(new Set(ids).size, ids.length, ids.join(', '));
+});
+
 test('요약 문장: 지원만, 소식만, 아무것도 없을 때', () => {
   const onlyApplied = getMonthlyRecap([app({ appliedAt: '2026-11-05' }), app({ appliedAt: '2026-11-06' })], '2026-11');
   assert.equal(onlyApplied.busiestDay, null, '하루 1곳뿐이면 가장 바빴던 날 없음');
