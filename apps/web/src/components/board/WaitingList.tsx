@@ -54,7 +54,7 @@ function WaitingRow({ item, onMove, onOpen }: { item: WaitingItem; onMove: Waiti
               target="_blank"
               rel="noopener noreferrer"
               title="공고 열기 (새 탭)"
-              className="group flex min-w-0 items-center gap-1 rounded-xs text-body font-semibold text-text-primary underline-offset-2 hover:text-text-brand hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+              className="group relative flex min-w-0 items-center gap-1 rounded-xs after:absolute after:-inset-y-1 after:inset-x-0 text-body font-semibold text-text-primary underline-offset-2 hover:text-text-brand hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             >
               <span className="truncate">{application.company}</span>
               <Icon name="external" className="h-4 w-4 shrink-0 text-text-secondary group-hover:text-text-brand" />

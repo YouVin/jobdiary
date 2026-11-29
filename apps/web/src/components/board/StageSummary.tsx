@@ -1,6 +1,7 @@
 import { clsx } from 'clsx';
 import { STAGE_DOT_CLASS } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
+import { textLinkClassName } from '@/components/ui/TextLink';
 import { STATUS_INFO } from '@/constants/status';
 import type { Status } from '@/types/application';
 import type { ResultStatus } from '@/utils/waitingList';
@@ -83,7 +84,7 @@ export function ResultRow({ counts, total, onShowBoard }: ResultRowProps) {
       <button
         type="button"
         onClick={onShowBoard}
-        className="cursor-pointer rounded-xs text-body font-semibold text-text-brand hover:text-action-hover hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+        className={textLinkClassName('brand', 'text-body')}
       >
         보드에서 보기
       </button>
