@@ -50,7 +50,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             )}
           >
             <Icon name="check" className="h-5 w-5 shrink-0 text-chart-2" />
-            <span className="break-keep">{toast.message}</span>
+            {/* 낱말 단위로 줄을 바꾸되, 한 낱말이 한 줄보다 길면(긴 회사 이름) 그 안에서도 바꾼다(#335) */}
+            <span className="min-w-0 break-keep wrap-anywhere">{toast.message}</span>
             {toast.actionLabel && (
               <button
                 type="button"

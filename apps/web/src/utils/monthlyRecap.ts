@@ -11,6 +11,7 @@ export type MonthEventKind = 'offer' | 'screening' | 'interview' | 'diary' | 'ap
 const EVENT_ORDER: MonthEventKind[] = ['offer', 'screening', 'interview', 'diary', 'applied'];
 
 export interface MonthEvent {
+  id: string; // 목록 key. 같은 날 같은 회사 소식이 여러 개여도 겹치지 않게 지원·기록 id로 만든다(#335)
   date: string; // YYYY-MM-DD (한국 날짜)
   kind: MonthEventKind;
   companies: string[]; // 지원은 그날 지원한 회사 모두, 나머지는 한 회사
@@ -96,19 +97,19 @@ export function getMonthlyRecap(applications: Application[], month: string): Mon
     if (passed && inMonth(passed)) {
       passedCount += 1;
       marked.add(dayOf(passed));
-      events.push({ date: passed, kind: 'screening', companies: [application.company] });
+      events.push({ id: `screening-${application.id}`, date: passed, kind: 'screening', companies: [application.company] });
     }
     if (offer && inMonth(offer)) {
       offerCount += 1;
       marked.add(dayOf(offer));
-      events.push({ date: offer, kind: 'offer', companies: [application.company] });
+      events.push({ id: `offer-${application.id}`, date: offer, kind: 'offer', companies: [application.company] });
     }
     // 그 달에 잡힌 면접(지원한 달과 상관없이)
     const interviewDate = toDateOnly(application.interviewDate);
     if (interviewDate && inMonth(interviewDate)) {
       interviewCount += 1;
       marked.add(dayOf(interviewDate));
-      events.push({ date: interviewDate, kind: 'interview', companies: [application.company] });
+      events.push({ id: `interview-${application.id}`, date: interviewDate, kind: 'interview', companies: [application.company] });
     }
     // 그 달에 남긴 기록(한국 날짜)
     for (const entry of application.diary ?? []) {
@@ -116,10 +117,10 @@ export function getMonthlyRecap(applications: Application[], month: string): Mon
       if (!date || !inMonth(date)) continue;
       diaryCount += 1;
       const firstLine = entry.content.split('\n').find((line) => line.trim())?.trim() ?? '';
-      events.push({ date, kind: 'diary', companies: [application.company], text: firstLine.length > DIARY_PREVIEW ? `${firstLine.slice(0, DIARY_PREVIEW)}…` : firstLine });
+      events.push({ id: `diary-${application.id}-${entry.id}`, date, kind: 'diary', companies: [application.company], text: firstLine.length > DIARY_PREVIEW ? `${firstLine.slice(0, DIARY_PREVIEW)}…` : firstLine });
     }
   }
-  for (const [date, companies] of appliedCompanies) events.push({ date, kind: 'applied', companies });
+  for (const [date, companies] of appliedCompanies) events.push({ id: `applied-${date}`, date, kind: 'applied', companies });
   events.sort((a, b) => b.date.localeCompare(a.date) || EVENT_ORDER.indexOf(a.kind) - EVENT_ORDER.indexOf(b.kind));
 
   // 같은 수면 먼저 나온 쪽(사이트는 사람인·잡코리아·원티드·직접 순, 날짜는 이른 날)

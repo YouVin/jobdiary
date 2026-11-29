@@ -5,6 +5,7 @@ import { Card } from '@/components/ui/Card';
 import { CompanyRow, RowList } from '@/components/ui/CompanyRow';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { IconButton } from '@/components/ui/IconButton';
+import { textLinkClassName } from '@/components/ui/TextLink';
 import { daysBetween } from '@/utils/applicationStats';
 import type { WeekDay, WeekEvent, WeekTimeline as Timeline } from '@/utils/weekTimeline';
 
@@ -163,7 +164,7 @@ export function WeekTimeline({ timeline, today, offset, onOffsetChange, onSelect
           <button
             type="button"
             onClick={() => onOffsetChange(offset + 1)}
-            className="cursor-pointer rounded-xs font-semibold text-text-brand hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+            className={textLinkClassName('brand')}
           >
             다음 주 보기
           </button>

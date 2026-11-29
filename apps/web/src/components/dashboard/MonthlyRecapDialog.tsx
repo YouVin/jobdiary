@@ -25,6 +25,7 @@ const RECENT_EVENTS = 5;
 const EVENT_LABEL: Record<MonthEvent['kind'], string> = { offer: '합격', screening: '서류 통과', interview: '면접', diary: '기록', applied: '지원' };
 const NOTE_HINT: Record<MonthlyNoteStatus, string> = {
   loading: '불러오는 중이에요',
+  'load-error': '',
   idle: '칸을 벗어나면 이 달에 저장돼요',
   saving: '저장하는 중이에요',
   saved: '저장했어요',
@@ -55,6 +56,9 @@ function readColors(): RecapColors {
 function useRecapImage(recap: MonthlyRecap) {
   // 만든 이미지에 달을 함께 둔다. 달을 넘기면 다른 달 것이라 새로 그릴 때까지 없는 것으로 본다
   const [made, setMade] = useState<{ month: string; url: string; file: File } | null>(null);
+  // 그리다 실패한 달. 버튼이 계속 돌지 않게 "다시 만들기"로 바꾼다(#335)
+  const [failedMonth, setFailedMonth] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const fileName = `취준일기-${recap.month}.png`;
   useEffect(() => {
     let url: string | null = null;
@@ -65,13 +69,21 @@ function useRecapImage(recap: MonthlyRecap) {
         url = URL.createObjectURL(blob);
         setMade({ month: recap.month, url, file: new File([blob], fileName, { type: 'image/png' }) });
       })
-      .catch(() => {});
+      .catch((error: unknown) => {
+        if (!isCurrent) return;
+        console.error('[recap-image] 만들기 실패:', error);
+        setFailedMonth(recap.month);
+      });
     return () => {
       isCurrent = false;
       if (url) URL.revokeObjectURL(url);
     };
-  }, [recap, fileName]);
-  return { image: made?.month === recap.month ? made : null, fileName };
+  }, [recap, fileName, attempt]);
+  const retry = () => {
+    setFailedMonth(null);
+    setAttempt((value) => value + 1);
+  };
+  return { image: made?.month === recap.month ? made : null, isFailed: failedMonth === recap.month, retry, fileName };
 }
 
 // 숫자 한 칸: 값(0이면 "아직"/"없음")과 지난 달 비교
@@ -139,7 +151,7 @@ export function MonthlyRecapDialog({ applications, today, onClose }: MonthlyReca
   const year = Number(month.slice(0, 4));
   const monthLabel = year === Number(currentMonth.slice(0, 4)) ? `${recap.monthNumber}월` : `${year}년 ${recap.monthNumber}월`;
   const note = useMonthlyNote(month);
-  const { image, fileName } = useRecapImage(recap);
+  const { image, isFailed: isImageFailed, retry: retryImage, fileName } = useRecapImage(recap);
 
   const moveMonth = (target: string) => {
     setMonth(target);
@@ -152,9 +164,11 @@ export function MonthlyRecapDialog({ applications, today, onClose }: MonthlyReca
   const dayEvents = selectedDay === null ? recap.events : recap.events.filter((event) => Number(event.date.slice(8, 10)) === selectedDay);
   const visibleEvents = selectedDay === null && !showAll ? dayEvents.slice(0, RECENT_EVENTS) : dayEvents;
   const newsByDay = new Map<number, string>();
+  const eventDays = new Set<number>(); // 기록만 남긴 날도 눌러서 그날 소식을 본다(#335)
   for (const event of recap.events) {
-    if (event.kind === 'applied' || event.kind === 'diary') continue;
     const day = Number(event.date.slice(8, 10));
+    eventDays.add(day);
+    if (event.kind === 'applied' || event.kind === 'diary') continue;
     newsByDay.set(day, [newsByDay.get(day), EVENT_LABEL[event.kind]].filter(Boolean).join(', '));
   }
 
@@ -206,6 +220,10 @@ export function MonthlyRecapDialog({ applications, today, onClose }: MonthlyReca
             <a href={image.url} download={fileName} className={buttonClassName({ variant: 'secondary', size: 'sm' })}>
               이미지로 저장
             </a>
+          ) : isImageFailed ? (
+            <Button variant="secondary" size="sm" onClick={retryImage}>
+              이미지 다시 만들기
+            </Button>
           ) : (
             <Button variant="secondary" size="sm" isLoading loadingLabel="이미지 만드는 중">
               이미지로 저장
@@ -227,7 +245,7 @@ export function MonthlyRecapDialog({ applications, today, onClose }: MonthlyReca
               week.map((day, dayIndex) => {
                 if (!day) return <span key={`${weekIndex}-${dayIndex}`} aria-hidden="true" />;
                 const news = newsByDay.get(day.day);
-                const hasSomething = day.count > 0 || Boolean(news);
+                const hasSomething = day.count > 0 || eventDays.has(day.day);
                 const isSelected = selectedDay === day.day;
                 return (
                   <CalendarCell
@@ -288,7 +306,7 @@ export function MonthlyRecapDialog({ applications, today, onClose }: MonthlyReca
             {visibleEvents.length > 0 ? (
               <ul>
                 {visibleEvents.map((event) => (
-                  <EventRow key={`${event.date}-${event.kind}-${event.companies.join()}-${event.text ?? ''}`} event={event} />
+                  <EventRow key={event.id} event={event} />
                 ))}
               </ul>
             ) : (
@@ -306,9 +324,9 @@ export function MonthlyRecapDialog({ applications, today, onClose }: MonthlyReca
             maxLength={MONTHLY_NOTE_MAX_LENGTH}
             rows={2}
             placeholder={`${monthLabel}을 한 줄로 남겨 보세요`}
-            readOnly={note.status === 'loading'}
-            hint={note.status === 'error' ? undefined : NOTE_HINT[note.status]}
-            error={note.status === 'error' ? '저장하지 못했어요. 잠시 뒤 다시 적어 주세요.' : null}
+            readOnly={note.status === 'loading' || note.status === 'load-error'}
+            hint={note.status === 'error' || note.status === 'load-error' ? undefined : NOTE_HINT[note.status]}
+            error={note.status === 'error' ? '저장하지 못했어요. 잠시 뒤 다시 적어 주세요.' : note.status === 'load-error' ? '이 달의 한 줄을 불러오지 못했어요. 창을 닫았다가 다시 열어 주세요.' : null}
           />
         </div>
       </div>

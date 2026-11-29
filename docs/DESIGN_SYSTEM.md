@@ -43,7 +43,7 @@
 | SelectField · TextAreaField | `ui/TextField.tsx` | 입력칸과 같은 이름표·도움말·오류 연결(#205). 선택칸은 브라우저 기본 select + 오른쪽 화살표(키보드 동작을 따로 만들지 않음), 여러 줄 칸은 글 길이만큼 늘어남(최소 96px) |
 | DateField | `ui/DateField.tsx` | 날짜 칸(#293). 직접 치는 것은 브라우저 날짜 칸 그대로, 오른쪽 달력 버튼(`aria-expanded`)으로 칸 아래에 디자인 시스템 달력(월요일 시작·모서리 16·오늘 마리골드)을 펼친다. 날짜는 이름("2026년 11월 27일 금요일")·고른 날 `aria-pressed`·오늘 `aria-current="date"`, 화살표·Home·End·PageUp·PageDown, Enter 고르기, Esc는 달력만 닫음. 휴대폰은 칸을 누르면 OS 선택기 |
 | TextField · PasswordField · SearchInput | `ui/TextField.tsx` | `<label for>` 자동 연결, 도움말·오류 `aria-describedby`(보이는 것만 연결), 오류 `aria-invalid`, 오류 자리는 비어 있어도 `role="status"`로 미리 둠, 비밀번호 보기는 이름 고정("○○ 보기") + `aria-pressed` + `aria-controls`, 검색 이름표는 sr-only, `ref`는 input까지 전달 |
-| TextLink · `textLinkClassName` | `ui/TextLink.tsx` | 글자 링크 2종: `brand`(가입하기·비밀번호 찾기, 파란 굵은 글자) · `quiet`(이용약관, 본문색 + 밑줄). 포커스 링 3px |
+| TextLink · `textLinkClassName` | `ui/TextLink.tsx` | 글자 링크 2종: `brand`(가입하기·비밀번호 찾기, 파란 굵은 글자) · `quiet`(이용약관, 본문색 + 밑줄). 포커스 링 3px. 보이지 않는 `::after`로 누름 영역을 위아래 8px 넓혀 휴대폰에서도 24px 이상(`TAP_AREA_CLASS`, #335). 글자 모양 버튼도 이 클래스를 쓴다 |
 | Checkbox | `ui/Checkbox.tsx` | 이름표 전체가 눌림 영역, 상자 20px, 오류 자리는 TextField와 같은 방식 |
 | Tabs | `ui/Tabs.tsx` | 주소가 있으면 링크 + `aria-current="page"`, 없으면 버튼 + `aria-pressed` |
 | FilterChip · ChipGroup | `ui/FilterChip.tsx` | `aria-pressed`, 묶음 `role="group"` + 이름 |
