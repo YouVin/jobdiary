@@ -109,10 +109,11 @@ export function UpdatePasswordForm() {
             placeholder={`${MIN_PASSWORD_LENGTH}자 이상`}
             autoComplete="new-password"
             aria-required="true"
-            aria-describedby={password ? 'new-password-strength' : undefined}
+            aria-describedby={password && !(passwordTouched && passwordError) ? 'new-password-strength' : undefined}
             error={passwordTouched ? passwordError : null}
           />
-          {password && <PasswordStrengthMeter id="new-password-strength" password={password} />}
+          {/* 칸 아래 안내는 하나만: 오류가 보이면 강도 막대를 숨긴다(#335) */}
+          {password && !(passwordTouched && passwordError) && <PasswordStrengthMeter id="new-password-strength" password={password} />}
         </div>
 
         <PasswordField
