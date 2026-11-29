@@ -1,6 +1,6 @@
 # 모노레포 마감일 수집·전달 검증
 
-검증일: 2026-11-04. 단계: [진행 계획의 4단계](IMPLEMENTATION_ROADMAP.md).
+검증일: 2026-11-04. 단계: 진행 계획의 4단계.
 추적 이슈: [#113](https://github.com/YouVin/jobdiary/issues/113).
 구현 기준: [익스텐션 DEADLINES](../apps/extension/docs/DEADLINES.md),
 [연동 계약](../apps/extension/docs/INTEGRATION.md), [웹앱 마감일 규칙](DEADLINE.md).

@@ -170,7 +170,7 @@
 - `scripts/verify-release-browser.mjs` 10개 통과. 새 항목: 지원 브라우저에서 주 이동 때 `document.startViewTransition`이 실제로 불리는지 세고, `startViewTransition`을 지운 페이지(미지원 브라우저 흉내)에서 주 이동·단계 필터·트랙 단계 변경(저장 확인)·보기 전환이 같게 동작하며 전환이 0번인지 확인.
   - 단계 필터는 이제 transition으로 바뀌어 클릭 직후 속성을 바로 읽으면 이전 값일 수 있다. 검증은 `pressed` 상태가 바뀔 때까지 기다린다.
 - `scripts/verify-auth-loading-seo.mjs` 4개 통과, 홈·지원보드 1440/768/390px 가로 넘침·브라우저 예외 없음.
-- README에 지원보드·상세 패널 이미지와 기능 설명을 더했다([GitHub 공개 자료](GITHUB_SHOWCASE.md)에 촬영 방법 기록).
+- README에 지원보드·상세 패널 이미지와 기능 설명을 더했다.
 
 ## 회사 이름으로 공고 열기와 이름 통일 (#185)
 

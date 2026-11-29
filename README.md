@@ -157,9 +157,8 @@ npm run build:extension
 | 칸반 중심 화면을 통계 홈과 지원보드로 나눈 과정 | [홈 대시보드 계산 기준·디자인 변경·검증](docs/HOME_DASHBOARD.md) |
 | 긴 칸반을 주간 타임라인·기다리는 목록·상세 패널로 바꾼 과정 | [지원보드 계산 기준·낙관적 반영·화면 전환·검증](docs/BOARD.md) |
 | 마감일의 출처와 확인 가능한 범위 | [마감일 검증 기록](docs/DEADLINE_VALIDATION.md) |
-| GitHub 소개·이미지의 재현과 출처 | [GitHub 공개 자료 갱신](docs/GITHUB_SHOWCASE.md) |
 
-작업별 진입점은 [문서 인덱스](docs/README.md), 남은 출시 확인은 [단계별 계획](docs/IMPLEMENTATION_ROADMAP.md)을 참고하세요. 자동화는 예시 데이터와 독립 브라우저 프로필을 사용하며 실계정·실제 숨김 탭 등 미확인 범위를 구분해 기록합니다.
+작업별 진입점은 [문서 인덱스](docs/README.md)를 참고하세요. 자동화는 예시 데이터와 독립 브라우저 프로필을 사용하며 실계정·실제 숨김 탭 등 미확인 범위를 구분해 기록합니다.
 
 ## 배포와 기여
 
@@ -168,6 +167,5 @@ main은 배포, dev는 통합 브랜치입니다. 작업은 feat/*, fix/*, chore
 - [웹앱 안내](apps/web/README.md)
 - [익스텐션 사용법·지원 범위](apps/extension/README.md)
 - [기여 시 개발 규칙](docs/WORKING_AGREEMENT.md)
-- [이전 경로·외부 링크 체크리스트](docs/MONOREPO_HANDOFF.md)
 
 기존 [jobdiary-extension 저장소](https://github.com/YouVin/jobdiary-extension)는 이전 이슈·릴리스 이력을 보존합니다. 현재 개발 위치는 이 모노레포의 apps/extension입니다.
